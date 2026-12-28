@@ -4,7 +4,13 @@
 
 用瀏覽器直接玩的 WebGPU 小遊戲：整個遊戲是一個 `index.html`，沒有模型、貼圖或音檔，地形、草、花、石頭、樹、巨構、天空和聲音全部由程式碼長出來。
 
-需要支援 WebGPU 的瀏覽器（新版 Chrome 或 Edge）。
+![清晨的疊石](.github/screenshots/morning.jpg)
+
+下載 [`index.html`](index.html)，用支援 WebGPU 的瀏覽器（新版 Chrome 或 Edge）打開就能玩，不必安裝，也不必連網。
+
+| 醒來的斷環 | 七座都醒了 |
+|---|---|
+| ![醒來的斷環](.github/screenshots/awake.jpg) | ![七座都醒了的夜晚](.github/screenshots/night.jpg) |
 
 ## 玩法
 
@@ -37,6 +43,16 @@
 | `source/src/audio.js` | 聲音 |
 | `source/template.html` | 頁面與文字介面 |
 
-重建：在 `source` 裡執行 `node build.mjs`（可讀版：`node build.mjs --dev`）。
+重建：先在 `source` 裡執行一次 `npm install`，再執行 `node build.mjs`（可讀版：`node build.mjs --dev`）。
 
 除錯：主控台裡的 `wilds`，例如 `wilds.day = 0.8` 固定在黃昏，`wilds.day = undefined` 還原。
+
+## 致謝
+
+這個遊戲的做法來自 **Maksymilian Dendura** 的 [**Abyssal Garden**](https://github.com/Noniv/abyssal-garden)（[GitHub](https://github.com/Noniv) · [Ko-fi](https://ko-fi.com/noniv)），以 MIT 授權釋出：不用函式庫的 WebGPU、一切由程式碼長出來、整個世界收在一個 HTML 檔裡。建置腳本和幾個數學、亂數小工具改自它的程式碼；荒野、草、巨構、天空、聲音和玩法是另外寫的。原作是一座很美的海底花園，請去游一趟。
+
+程式由 newton313313 與 Claude 一起完成。
+
+## 授權
+
+[MIT](LICENSE)。授權檔裡保留了 Abyssal Garden 的版權聲明。
