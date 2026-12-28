@@ -4,9 +4,11 @@
 
 用瀏覽器直接玩的 WebGPU 小遊戲：整個遊戲是一個 `index.html`，沒有模型、貼圖或音檔，地形、草、花、石頭、樹、巨構、天空和聲音全部由程式碼長出來。
 
+**▶ 線上直接玩：[newton313313.github.io/black-wilds](https://newton313313.github.io/black-wilds/)**
+
 ![清晨的疊石](.github/screenshots/morning.jpg)
 
-下載 [`index.html`](index.html)，用支援 WebGPU 的瀏覽器（新版 Chrome 或 Edge）打開就能玩，不必安裝，也不必連網。
+需要支援 WebGPU 的瀏覽器（新版 Chrome 或 Edge）。也可以下載 [`index.html`](index.html) 直接打開，不必安裝，也不必連網。
 
 | 醒來的斷環 | 七座都醒了 |
 |---|---|
