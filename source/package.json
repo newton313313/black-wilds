@@ -1,0 +1,9 @@
+{
+  "name": "black-wilds",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A vast wilderness of grass with random black megastructures: a small WebGPU game in one HTML file, everything made by code",
+  "type": "module",
+  "scripts": { "build": "node build.mjs", "build:dev": "node build.mjs --dev" },
+  "devDependencies": { "esbuild": "^0.28.2" }
+}

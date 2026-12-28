@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>黑色荒野</title>
+<style>
+html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0c0e; color: #ece7dc; font: 500 16px/1.6 "Noto Serif TC", "PMingLiU-ExtB", "Songti TC", serif; -webkit-user-select: none; user-select: none; touch-action: none; }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; outline: 0; }
+[hidden] { display: none !important; }
+#h { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .8s; text-shadow: 0 1px 3px #000a, 0 0 14px #0006; }
+.g #h { opacity: 1; }
+/* the compass: a strip of sky with a mark for each megalith */
+#k { position: absolute; top: 22px; left: 50%; width: min(560px, 74vw); height: 44px; transform: translateX(-50%); overflow: hidden; -webkit-mask: linear-gradient(90deg, #0000, #000 18% 82%, #0000); mask: linear-gradient(90deg, #0000, #000 18% 82%, #0000); }
+#k::after { content: ""; position: absolute; left: 0; right: 0; top: 21px; border-top: 1px solid #ece7dc66; }
+#k i { position: absolute; left: 50%; top: 0; font: 600 12px/20px system-ui, sans-serif; font-style: normal; width: 40px; margin-left: -20px; text-align: center; will-change: transform; }
+#k i.m { top: 14px; } #k i.m::before { content: ""; display: block; width: 7px; height: 13px; margin: 0 auto; background: #0a0a0b; outline: 1px solid #ece7dc; }
+#k i.m.a::before { background: #ff9a3d; outline-color: #ffd9ae; box-shadow: 0 0 9px #ff9a3d; }
+#k i.m b { display: block; font: 500 10px/14px system-ui, sans-serif; opacity: .85; }
+#n { position: absolute; left: 50%; bottom: 17vh; transform: translateX(-50%); text-align: center; white-space: nowrap; opacity: 0; transition: opacity 1.2s; }
+#n.on { opacity: 1; } #n h2 { margin: 0; font-weight: 600; font-size: clamp(26px, 4.4vh, 46px); letter-spacing: .5em; text-indent: .5em; } #n p { margin: .3em 0 0; font-size: 16px; letter-spacing: .12em; opacity: .9; }
+#p { position: absolute; left: 50%; bottom: 10vh; transform: translateX(-50%); font-size: 17px; letter-spacing: .1em; opacity: 0; transition: opacity .3s; white-space: nowrap; } #p.on { opacity: 1; }
+kbd { display: inline-block; min-width: 1.1em; padding: 0 .4em; margin: 0 .2em; border: 1px solid #ece7dcaa; border-radius: 4px; background: #0b0c0e99; font: 600 .85em/1.6 system-ui, sans-serif; text-align: center; text-shadow: none; }
+#i { position: absolute; left: 12px; bottom: 10px; font: 12px/1.5 ui-monospace, Consolas, monospace; opacity: .85; }
+#x { position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px; border-radius: 50%; background: #fff9; }
+#m, #l { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 18px; text-align: center; background: radial-gradient(#0b0c0e55, #0b0c0ecc); opacity: 0; visibility: hidden; transition: opacity .6s, visibility .6s; }
+.m #m, .l #l { opacity: 1; visibility: visible; } #l { background: #0b0c0e; }
+h1 { margin: 0; font-weight: 600; font-size: clamp(40px, 9vh, 96px); line-height: 1.2; letter-spacing: .35em; text-indent: .35em; text-shadow: 0 2px 30px #000a; }
+#m p { margin: 0; max-width: 34em; padding: 0 1.5em; text-wrap: balance; }
+button { font: inherit; color: inherit; cursor: pointer; border: 1px solid #ece7dc88; background: #0b0c0e88; padding: .5em 1.5em; border-radius: 2px; letter-spacing: .15em; } button:hover, button:focus-visible { background: #ece7dc; color: #0b0c0e; outline: 0; }
+#d { font-size: 22px; padding: .5em 2.6em; } .r { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center; } #q button { padding: .25em 1em; font-size: 14px; } #q button.on { background: #ece7dc; color: #0b0c0e; }
+dl { display: grid; grid-template-columns: repeat(2, auto auto); gap: 5px 12px; margin: 0; font-size: 15px; text-align: left; } dt { text-align: right; } dd { margin: 0 14px 0 0; }
+small { font-size: 12px; opacity: .75; font-family: system-ui, sans-serif; } a { color: inherit; }
+#b { width: 240px; height: 2px; background: #ece7dc33; } #b i { display: block; height: 100%; width: 0; background: #ece7dc; transition: width .3s; } .e #b { display: none; } #s { max-width: 34em; padding: 0 1.5em; }
+#t { position: absolute; right: 24px; bottom: 24px; width: 84px; height: 84px; border-radius: 50%; padding: 0; display: none; } .t.g #t, .t.g #o { display: block; } #o { position: absolute; left: 14px; top: 14px; display: none; padding: .3em .9em; }
+@media (max-height: 560px) { dl { display: none; } #m, #l { gap: 10px; } }
+</style>
+</head>
+<body class="l">
+<canvas id="c" tabindex="-1"></canvas>
+<div id="h"><div id="k"></div><div id="x"></div><div id="n" aria-live="polite"><h2></h2><p></p></div><div id="p"></div><div id="i"></div></div>
+<button id="t">跳／滑翔</button><button id="o">選單</button>
+<div id="m">
+<h1>黑色荒野</h1>
+<p id="a"></p>
+<button id="d">走進荒野</button>
+<div class="r"><button id="w">換一片荒野</button><span class="r" id="q"><button>低</button><button>中</button><button>高</button></span></div>
+<dl><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>走動</dd><dt><kbd>E</kbd></dt><dd>喚醒巨構</dd><dt><kbd>Shift</kbd></dt><dd>奔跑</dd><dt><kbd>M</kbd></dt><dd>靜音</dd><dt><kbd>空白</kbd></dt><dd>跳；在空中按住滑翔</dd><dt><kbd>H</kbd></dt><dd>效能數字</dd></dl>
+<small>荒野 <span id="z"></span> · v/*VERSION*/</small>
+</div>
+<div id="l"><h1>黑色荒野</h1><div id="b"><i></i></div><div id="s">長出荒野…</div></div>
+<script>/*SCRIPT*/</script>
+</body>
+</html>
